@@ -1,6 +1,6 @@
 import { contents } from '../content';
 import {
-    EMAIL, GITHUB_URL, LINKEDIN_URL, LOCALES, LOCALE_INFO, PERSON_NAME, SITE_URL, type Locale,
+    EMAIL, GITHUB_URL, GOOGLE_SITE_VERIFICATION, LINKEDIN_URL, LOCALES, LOCALE_INFO, PERSON_NAME, SITE_URL, type Locale,
 } from './site';
 
 const OG_IMAGE = `${SITE_URL}/og-image.png`;
@@ -84,6 +84,7 @@ export function renderHead(locale: Locale) {
         `<meta name="description" content="${description}" />`,
         `<meta name="author" content="${PERSON_NAME}" />`,
         '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />',
+        `<meta name="google-site-verification" content="${GOOGLE_SITE_VERIFICATION}" />`,
         `<link rel="canonical" href="${url}" />`,
         ...LOCALES.map((item) => `<link rel="alternate" hreflang="${LOCALE_INFO[item].htmlLang}" href="${pageUrl(item)}" />`),
         `<link rel="alternate" hreflang="x-default" href="${pageUrl('pt')}" />`,

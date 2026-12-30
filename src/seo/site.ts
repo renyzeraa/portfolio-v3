@@ -1,5 +1,7 @@
 /** Trocar de domínio? Altere só aqui: canonical, sitemap, robots e JSON-LD usam este valor. */
 export const SITE_URL = 'https://devrenansilva.netlify.app';
+/** Código público do Google Search Console. Não remova: a verificação é refeita periodicamente. */
+export const GOOGLE_SITE_VERIFICATION = 'C7A2S6fKN0XPd-PwSHUxMO7UnO_GwW_x0y4QJ511hL8';
 export const PERSON_NAME = 'Renan Leandro da Silva';
 export const EMAIL = 'renansilvaytb@gmail.com';
 export const GITHUB_URL = 'https://github.com/renyzeraa';
