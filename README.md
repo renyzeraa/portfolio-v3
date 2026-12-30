@@ -1,52 +1,76 @@
-## Meu Portfólio
+# Portfólio | Renan Leandro da Silva
 
-Um portfólio moderno e minimalista que apresenta minha jornada como desenvolvedor. Construído com tecnologias de ponta para demonstrar minhas habilidades e projetos.
+Código-fonte do meu site pessoal: uma aplicação React pré-renderizada em HTML estático, em português e inglês, com foco em performance, acessibilidade e SEO.
 
-### ⚡ Tecnologias Utilizadas
+**[devrenansilva.netlify.app](https://devrenansilva.netlify.app/)** · [English version](https://devrenansilva.netlify.app/en/)
 
--   Typescript
--   React
--   Tailwincss
+[![Página inicial do portfólio](docs/preview.png)](https://devrenansilva.netlify.app/)
 
-### 🌟 Funcionalidades
+## Destaques
 
--   Design responsivo
--   Animações suaves
--   Exibição interativa de projetos
--   Otimizado para performance
--   Amigável para SEO
+- **HTML pronto no primeiro acesso:** as páginas são geradas no build e hidratadas no navegador, então o conteúdo não depende de JavaScript para ser lido ou indexado.
+- **Dois idiomas com URLs próprias:** `/` em pt-BR e `/en/` em inglês, ligados por `hreflang`.
+- **SEO técnico em um só lugar:** metadados, Open Graph, JSON-LD, sitemap e robots são gerados a partir do mesmo conteúdo que aparece na página.
+- **Lighthouse 100** em Performance, Acessibilidade, Boas Práticas e SEO, nos dois idiomas (medido localmente sobre o build de produção).
 
-### 🎯 Propósito
+## Stack
 
-Este portfólio serve como uma plataforma criativa para:
+| Camada | Tecnologias |
+|---|---|
+| Interface | React 19, TypeScript, Tailwind CSS 4, Radix UI |
+| Build | Vite 7, com pré-renderização própria em Node.js |
+| Qualidade | ESLint, `typescript-eslint`, TypeScript em modo `strict` |
+| Hospedagem | Netlify, com deploy a cada push na `main` |
 
--   Mostrar minha expertise técnica
--   Exibir meus projetos mais recentes
--   Compartilhar minha trajetória profissional
--   Conectar-me com outros desenvolvedores
--   Demonstrar meu estilo de codificação
+## Como funciona o build
 
-### 💻 Deploy
+`npm run build` executa quatro etapas:
 
-<h3><a href="https://devrenansilva.netlify.app/" target="_blanck">Ver site</a></h3>
+1. `tsc -b` verifica os tipos.
+2. `vite build` gera os arquivos do navegador em `dist/`.
+3. `vite build --ssr` compila `src/entry-server.tsx` em `dist-ssr/`.
+4. `scripts/prerender.js` renderiza cada idioma e grava as páginas, a `404.html`, o `sitemap.xml` e o `robots.txt`.
 
-<img width="1356" height="882" alt="Image" src="https://github.com/user-attachments/assets/467221c6-9615-4b91-8f2d-c722e01d2a3b" />
+## Decisões técnicas
 
----
+- **Pré-renderização em vez de Next.js.** O site tem duas páginas e nenhum dado dinâmico. Um script pequeno sobre o Vite entrega HTML estático sem trazer um framework com servidor.
+- **Conteúdo separado dos componentes.** Os textos ficam em `src/content`, e o inglês é tipado a partir do português. Se faltar uma tradução, o build falha.
+- **Contexto do React em vez de biblioteca de i18n.** Com dois idiomas e textos estáticos, não há pluralização nem carregamento sob demanda que justifique a dependência.
 
-### 📫 Contact
+## Estrutura
 
-Se tiver alguma dúvida ou sugestão, sinta-se à vontade para entrar em contato e contribuir!
+```text
+├── public/              arquivos estáticos, cabeçalhos e redirecionamentos do Netlify
+├── scripts/
+│   └── prerender.js     geração das páginas estáticas
+└── src/
+    ├── components/      seções da página e componentes de interface
+    ├── content/         textos em português e inglês
+    ├── seo/             metadados, dados estruturados, sitemap e robots
+    ├── entry-server.tsx entrada da pré-renderização
+    └── main.tsx         entrada do navegador
+```
 
-<img align="left" src="https://avatars.githubusercontent.com/renyzeraa?size=100">
+## Executando localmente
 
-Feito por [Renan L. Silva](https://github.com/renyzeraa)! <br>
-🛠 Dev. Frontend <br>
-📍 Santa Catarina - Brazil <br>
+Requer Node.js 22.12 ou superior.
 
-<a href="https://www.linkedin.com/in/renyzeraa" target="_blank"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=flat&logo=linkedin&logoColor=white" alt="LinkedIn Badge" height="20"></a>&nbsp;
-<a href="mailto:renansilvaytb@gmail.com" target="_blank"><img src="https://img.shields.io/badge/Gmail-D14836?style=flat&logo=gmail&logoColor=white" alt="Gmail Badge" height="20"></a>&nbsp;
-<a href="#"><img src="https://img.shields.io/badge/Discord-%237289DA.svg?logo=discord&logoColor=white" title="renan_s#7826" alt="Discord Badge" height="20"></a>&nbsp;
-<a href="https://www.github.com/renyzeraa" target="_blank"><img src="https://img.shields.io/badge/GitHub-100000?style=flat&logo=github&logoColor=white" alt="GitHub Badge" height="20"></a>&nbsp;
+```bash
+git clone https://github.com/renyzeraa/portfolio-v3.git
+cd portfolio-v3
+npm install
+npm run dev
+```
 
-<br clear="left"/>
+O site abre em `http://localhost:3000`. O servidor de desenvolvimento renderiza no navegador; para ver o HTML pré-renderizado, use o build de produção:
+
+```bash
+npm run build
+npx vite preview
+```
+
+Para verificar o código, use `npm run lint`.
+
+## Contato
+
+[LinkedIn](https://www.linkedin.com/in/renyzeraa) · [renansilvaytb@gmail.com](mailto:renansilvaytb@gmail.com)
