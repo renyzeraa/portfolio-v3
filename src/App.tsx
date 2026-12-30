@@ -1,23 +1,30 @@
 import { Header } from './components/header';
 import { HeroSection } from './components/sections/hero';
 import { AboutMeSection } from './components/sections/about-me';
+import { ServicesSection } from './components/sections/services';
 import { WorkExperienceSection } from './components/sections/work-experience';
-import { ProjectsSection } from './components/sections/projects';
 import { EducationSection } from './components/sections/education';
+import { FaqSection } from './components/sections/faq';
 import { Footer } from './components/footer';
-import { StructuredDataPerson } from './components/seo/structured-data';
+import { LocaleContext } from './content';
+import type { Locale } from './seo/site';
 
-export function App() {
+export function App({ locale }: { locale: Locale }) {
   return (
-    <div className="min-h-screen bg-background">
-      <Header />
-      <HeroSection />
-      <AboutMeSection />
-      <WorkExperienceSection />
-      <ProjectsSection />
-      <EducationSection />
-      <Footer />
-      <StructuredDataPerson />
-    </div>
+    <LocaleContext value={locale}>
+      <div className="min-h-screen bg-background">
+        <Header />
+        <main>
+          <HeroSection />
+          <AboutMeSection />
+          <ServicesSection />
+          <WorkExperienceSection />
+          {/* Seção de projetos pausada: para reativar, inclua <ProjectsSection /> aqui e 'projects' em SECTIONS no header */}
+          <EducationSection />
+          <FaqSection />
+        </main>
+        <Footer />
+      </div>
+    </LocaleContext>
   );
 }

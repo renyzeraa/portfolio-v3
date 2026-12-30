@@ -188,4 +188,12 @@
 
 html {
     font-size: var(--font-size);
+    /* Altura do header fixo, para a âncora não ficar escondida atrás dele */
+    scroll-padding-top: 4rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
 }

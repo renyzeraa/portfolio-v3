@@ -1,31 +1,34 @@
-import { Award, Calendar, GraduationCap } from "lucide-react";
+import { Award, Calendar, GraduationCap, Languages } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui/card";
+import { Badge } from "../ui/badge";
+import { useContent } from "../../content";
 
 export function EducationSection() {
+    const { education } = useContent();
+    const { degree, certificates } = education;
+
     return (
-        <section id="education" className="py-16 sm:py-20 lg:py-24 bg-muted/50">
+        <section id="education" className="py-16 sm:py-20 lg:py-24">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="mx-auto max-w-6xl">
-                    <h2 className="text-3xl sm:text-4xl mb-12 text-center">Education & Certificates</h2>
+                    <h2 className="text-3xl sm:text-4xl mb-12 text-center">{education.title}</h2>
                     <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
                         <div>
                             <h3 className="text-xl sm:text-2xl mb-6 flex items-center gap-2">
                                 <GraduationCap className="h-5 w-5" />
-                                Education
+                                {education.degreeHeading}
                             </h3>
                             <Card>
                                 <CardHeader>
-                                    <CardTitle className="text-lg sm:text-xl">Systems Analysis and Development</CardTitle>
-                                    <CardDescription className="text-base">Estácio</CardDescription>
+                                    <CardTitle as="h4" className="text-lg sm:text-xl">{degree.name}</CardTitle>
+                                    <CardDescription className="text-base">{degree.school}</CardDescription>
                                 </CardHeader>
                                 <CardContent>
                                     <div className="flex items-center gap-2 text-sm text-muted-foreground mb-4">
                                         <Calendar className="h-4 w-4" />
-                                        <span>2024 - 2027</span>
+                                        <span>{degree.period}</span>
                                     </div>
-                                    <p className="text-sm sm:text-base">
-                                        This degree program focuses on the development, analysis, and management of computer systems and software. It equips students with the technical skills necessary for designing, implementing, and maintaining software applications, databases, and IT systems. The program covers key areas such as programming, algorithms, system architecture, web development, and software engineering, with an emphasis on solving real-world technological problems. Graduates are prepared to work in various sectors, developing and supporting innovative technological solutions for businesses and organizations.
-                                    </p>
+                                    <p className="text-sm sm:text-base">{degree.description}</p>
                                 </CardContent>
                             </Card>
                         </div>
@@ -33,22 +36,24 @@ export function EducationSection() {
                         <div>
                             <h3 className="text-xl sm:text-2xl mb-6 flex items-center gap-2">
                                 <Award className="h-5 w-5" />
-                                Certificates
+                                {education.certificatesHeading}
                             </h3>
-                            <div className="space-y-4">
-                                <Card>
-                                    <CardHeader className="pb-3">
-                                        <CardTitle className="text-base sm:text-lg">Explorer FullStack</CardTitle>
-                                        <CardDescription>Rockeseat</CardDescription>
-                                    </CardHeader>
-                                    <CardContent className="pt-0">
-                                        <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                                            <Calendar className="h-4 w-4" />
-                                            <span>Issued: 2022</span>
-                                        </div>
-                                    </CardContent>
-                                </Card>
-                            </div>
+                            <Card>
+                                <CardContent className="pt-6">
+                                    <ul className="list-disc pl-5 space-y-2 text-sm sm:text-base">
+                                        {certificates.map((name) => <li key={name}>{name}</li>)}
+                                    </ul>
+                                </CardContent>
+                            </Card>
+                            <h3 className="text-xl sm:text-2xl mt-8 mb-6 flex items-center gap-2">
+                                <Languages className="h-5 w-5" />
+                                {education.languagesHeading}
+                            </h3>
+                            <ul className="flex flex-wrap gap-2">
+                                {education.languages.map((name) => (
+                                    <li key={name}><Badge variant="outline" className="text-sm">{name}</Badge></li>
+                                ))}
+                            </ul>
                         </div>
                     </div>
                 </div>

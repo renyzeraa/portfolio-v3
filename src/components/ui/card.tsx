@@ -27,9 +27,9 @@ function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
     );
 }
 
-function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
+function CardTitle({ as: Heading = "h3", className, ...props }: React.ComponentProps<"h3"> & { as?: "h3" | "h4" }) {
     return (
-        <h4
+        <Heading
             data-slot="card-title"
             className={cn("leading-none", className)}
             {...props}
